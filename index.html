@@ -45,8 +45,10 @@
 <script>
 // Для GitHub Pages укажи URL HTTPS-прокси Cloudflare Worker.
 // Если сайт открыт с самого Flask-сервера, API автоматически берётся с этого же домена.
-const API_ORIGIN=(location.protocol==='https:'?'https://':'http://')+'de-bots4.h1cloud.net:25427';
-const BASE=(location.hostname==='de-bots4.h1cloud.net'?location.origin:API_ORIGIN).replace(/\/$/,'');
+const HTTPS_API=''; // для GitHub Pages: впиши сюда https-адрес сервера, без / в конце
+const API_ORIGIN=HTTPS_API||'http://de-bots4.h1cloud.net:25427';
+// Если страницу отдал сам сервер, API берётся с того же адреса
+const BASE=(location.protocol==='file:'||location.hostname.endsWith('.github.io')?API_ORIGIN:location.origin).replace(/\/$/,'');
 const TOKEN_MODE=location.protocol==='file:'||location.hostname!=='de-bots4.h1cloud.net';
 const $=id=>document.getElementById(id);let LANG='en';try{LANG=localStorage.getItem('jod_lang')||'en';document.documentElement.dataset.theme=localStorage.getItem('jod_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}
 const EN=LANG==='en';if(!TOKEN_MODE){try{localStorage.removeItem('jod_token')}catch(e){}}
